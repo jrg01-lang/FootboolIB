@@ -11,7 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        Schema::create('matchdays', function (Blueprint $table) {
+            $table->date('day_of_reference')->primary();
+            $table->timestamps();
+        });
     }
 
     /**

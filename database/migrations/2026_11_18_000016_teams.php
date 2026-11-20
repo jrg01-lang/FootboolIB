@@ -11,7 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        Schema::create('teams', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->timestamps();
+            $table->foreignId('stadium_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
+        });
     }
 
     /**

@@ -11,7 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        Schema::create('referees', function (Blueprint $table) {
+            $table->foreignId('person_id')->primary()->constrained('people')->onUpdate('restrict')->onDelete('restrict');
+            $table->integer('shirt_number')->unique();
+            $table->timestamps();
+        });
     }
 
     /**

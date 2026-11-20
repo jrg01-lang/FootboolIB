@@ -11,7 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        Schema::create('images', function (Blueprint $table) {
+            $table->id();
+            $table->string('url');
+            $table->timestamps();
+            $table->foreignId('comment_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
+        });
     }
 
     /**

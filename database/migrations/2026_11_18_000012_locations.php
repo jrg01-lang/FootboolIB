@@ -11,7 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        Schema::create('locations', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->timestamps();
+            $table->foreignId('province_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
+        });
     }
 
     /**
