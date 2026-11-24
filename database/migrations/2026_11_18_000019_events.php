@@ -15,20 +15,20 @@ return new class extends Migration
             $table->id();
             $table->date('day');
             $table->time('hour');
-            $table->integer('total_score');
-            $table->integer('count_score');
+            //Por si acaso le meto default
+            $table->integer('total_score')->default(0);
+            $table->integer('count_score')->default(0);
             $table->timestamps();
 
 
-            $table->foreignId('home_team_id')->constrained('teams');
+            $table->foreignId('home_team_id')->constrained('teams')->onUpdate('restrict')->onDelete('restrict');
             $table->integer('home_goals')->default(0);
 
-            $table->foreignId('away_team_id')->constrained('teams');
+            $table->foreignId('away_team_id')->constrained('teams')->onUpdate('restrict')->onDelete('restrict');
             $table->integer('away_goals')->default(0);
 
-            //Hubiera sido mas facil usar id en matchdays,
             $table->date('matchday_day_of_reference');
-            $table->foreign('matchday_day_of_reference')->references('day_of_reference')->on('matchdays')->onUpdate('restrict')->onDelete('restrict');
+            $table->foreignId('matchday_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
         });
     }
 
@@ -37,6 +37,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('events');
     }
 };

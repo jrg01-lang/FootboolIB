@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -20,6 +21,60 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
             $table->timestamps();
         });
+
+        DB::statement('
+            CREATE TRIGGER update_scores_after_insert_comments
+            AFTER INSERT ON comments
+            FOR EACH ROW
+            BEGIN
+                IF (NEW.status = "y") THEN
+                    UPDATE events
+                    SET total_score = total_score + IFNULL(NEW.score, 0),
+                        count_score = count_score + 1,
+                        updated_at = NOW()
+                    WHERE id = NEW.event_id;
+                END IF;
+            END;
+        ');
+        DB::statement('
+            CREATE TRIGGER update_scores_after_update_comments
+            AFTER UPDATE ON comments
+            FOR EACH ROW
+            BEGIN
+                IF (NEW.score != OLD.score) THEN
+                    UPDATE events
+                    SET total_score = total_score + IFNULL(NEW.score, 0) - IFNULL(OLD.score, 0),
+                        updated_at = NOW()
+                    WHERE id = NEW.event_id;
+                ELSEIF (OLD.status = "n") AND (NEW.status = "y") THEN
+                    UPDATE events
+                    SET total_score = total_score + IFNULL(NEW.score, 0),
+                        count_score = count_score + 1,
+                        updated_at = NOW()
+                    WHERE id = NEW.event_id;
+                ELSEIF (OLD.status = "y") AND (NEW.status = "n") THEN
+                    UPDATE events
+                    SET total_score = total_score - IFNULL(NEW.score, 0),
+                        count_score = count_score - 1,
+                        updated_at = NOW()
+                    WHERE id = NEW.event_id;
+                END IF;
+            END;
+        ');
+        DB::statement('
+            CREATE TRIGGER update_scores_after_delete_comments
+            AFTER DELETE ON comments
+            FOR EACH ROW
+            BEGIN
+                IF (OLD.status = "y") THEN
+                    UPDATE events
+                    SET total_score = total_score - IFNULL(OLD.score, 0),
+                        count_score = count_score - 1,
+                        updated_at = NOW()
+                    WHERE id = OLD.event_id;
+                END IF;
+            END;
+        ');
     }
 
     /**
@@ -27,6 +82,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        DB::statement('DROP TRIGGER IF EXISTS update_scores_after_insert_comments;');
+        DB::statement('DROP TRIGGER IF EXISTS update_scores_after_update_comments;');
+        DB::statement('DROP TRIGGER IF EXISTS update_scores_after_delete_comments;');
+        Schema::dropIfExists('comments');
     }
 };

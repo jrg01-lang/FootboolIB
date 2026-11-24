@@ -12,7 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('matchdays', function (Blueprint $table) {
-            $table->date('day_of_reference')->primary();
+            $table->id();
+            //la añado porque esta en el modelo pero sino ni la pondria.
+            $table->date('day_of_reference')->unique();
             $table->timestamps();
         });
     }
@@ -22,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('matchdays');
     }
 };

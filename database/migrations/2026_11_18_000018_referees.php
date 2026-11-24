@@ -12,7 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('referees', function (Blueprint $table) {
-            $table->foreignId('person_id')->primary()->constrained('people')->onUpdate('restrict')->onDelete('restrict');
+            $table->id();
+            $table->foreignId('person_id')->unique()->constrained('people')->onUpdate('restrict')->onDelete('restrict');
             $table->integer('shirt_number')->unique();
             $table->timestamps();
         });
@@ -23,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('referees');
     }
 };

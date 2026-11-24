@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Event extends Model
+{
+    protected $fillable = [
+        'day', 
+        'hour',
+        'total_score',
+        'count_score',
+        'matchday_id',
+        'away_team_id',
+        'home_team_id',
+        'home_goals',
+        'away_goals',
+    ];
+    public function players()
+    {
+        return $this->belongsToMany(Player::class);
+    }
+    public function referees()
+    {
+        return $this->belongsToMany(Referee::class);
+    }
+    public function matchday()
+    {
+        return $this->belongsTo(Matchday::class);
+    }
+    public function homeTeam()
+    {
+        return $this->belongsTo(Team::class, 'home_team_id');
+    }
+    public function awayTeam()
+    {
+        return $this->belongsTo(Team::class, 'away_team_id');
+    }
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
+}
