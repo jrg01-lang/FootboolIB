@@ -12,6 +12,7 @@ class Event extends Model
         'total_score',
         'count_score',
         'matchday_id',
+        'matchday_day_of_reference',
         'away_team_id',
         'home_team_id',
         'home_goals',
