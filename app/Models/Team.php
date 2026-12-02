@@ -17,10 +17,10 @@ class Team extends Model
     }
     public function homeEvents()
     {
-        return $this->hasMany(Event::class, 'home_team_id');
+        return $this->hasMany(Event::class, 'team_id_home');
     }
     public function awayEvents()
     {
-        return $this->hasMany(Event::class, 'away_team_id');
+        return $this->hasMany(Event::class, 'team_id_away');
     }
 }

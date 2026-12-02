@@ -13,10 +13,10 @@ class Event extends Model
         'count_score',
         'matchday_id',
         'matchday_day_of_reference',
-        'away_team_id',
-        'home_team_id',
-        'home_goals',
-        'away_goals',
+        'team_id_away',
+        'team_id_home',
+        'goals_home',
+        'goals_away',
     ];
     public function players()
     {
@@ -32,11 +32,11 @@ class Event extends Model
     }
     public function homeTeam()
     {
-        return $this->belongsTo(Team::class, 'home_team_id');
+        return $this->belongsTo(Team::class, 'team_id_home');
     }
     public function awayTeam()
     {
-        return $this->belongsTo(Team::class, 'away_team_id');
+        return $this->belongsTo(Team::class, 'team_id_away');
     }
     public function comments()
     {

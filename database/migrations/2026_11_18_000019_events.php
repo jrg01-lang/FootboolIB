@@ -21,11 +21,11 @@ return new class extends Migration
             $table->timestamps();
 
 
-            $table->foreignId('home_team_id')->constrained('teams')->onUpdate('restrict')->onDelete('restrict');
-            $table->integer('home_goals')->default(0);
+            $table->foreignId('team_id_home')->constrained('teams')->onUpdate('restrict')->onDelete('restrict');
+            $table->integer('goals_home')->default(0);
 
-            $table->foreignId('away_team_id')->constrained('teams')->onUpdate('restrict')->onDelete('restrict');
-            $table->integer('away_goals')->default(0);
+            $table->foreignId('team_id_away')->constrained('teams')->onUpdate('restrict')->onDelete('restrict');
+            $table->integer('goals_away')->default(0);
 
             $table->date('matchday_day_of_reference');
             $table->foreignId('matchday_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
