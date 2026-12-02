@@ -24,5 +24,7 @@ class DatabaseSeeder extends Seeder
             PlayerSeeder::class,
             EventSeeder::class,
         ]);
+        \App\Models\Comment::factory(100)->create();
+        \App\Models\Image::factory(1000)->create();
     }
 }

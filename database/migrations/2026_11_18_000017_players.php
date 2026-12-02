@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('person_id')->unique()->constrained('people')->onUpdate('restrict')->onDelete('restrict');
             $table->string('nickname');
-            $table->integer('shirt_number');
+            $table->unique()->integer('shirt_number');
             $table->foreignId('team_id')->constrained()->onUpdate('restrict')->onDelete('restrict');
             $table->timestamps();
         });
